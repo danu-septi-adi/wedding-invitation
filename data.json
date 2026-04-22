@@ -1,0 +1,94 @@
+{
+  "active_theme": "royal_dark",
+  "show_gift": true,
+  "show_rsvp": true,
+  "image_cover": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=2000",
+  "music_cover": "music/cover.mp3",
+  "music_main": "music/main.mp3",
+  "themes": {
+    "royal_dark": {
+      "bg_color": "#1a1d24",
+      "text_color": "#fdfcf5",
+      "accent_color": "#d4af37",
+      "glass_bg": "rgba(26, 29, 36, 0.4)",
+      "petal_color": "#d4af37"
+    },
+    "soft_rose": {
+      "bg_color": "#2d1b1e",
+      "text_color": "#fff5f6",
+      "accent_color": "#fda4af",
+      "glass_bg": "rgba(45, 27, 30, 0.5)",
+      "petal_color": "#fda4af"
+    },
+    "minimal_light": {
+      "bg_color": "#f7f3f0",
+      "text_color": "#333333",
+      "accent_color": "#8b7e74",
+      "glass_bg": "rgba(255, 255, 255, 0.6)",
+      "petal_color": "#8b7e74"
+    }
+  },
+  "mempelai": {
+    "wanita": "Rasmi, S.Kom",
+    "pria": "Hafiz, M.T",
+    "wa_konfirmasi": "6281234567890"
+  },
+  "quotes": {
+    "teks": "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya diantaramu rasa kasih dan sayang.",
+    "sumber": "Ar-Rum: 21"
+  },
+  "acara": {
+    "tanggal_iso": "2026-12-25T08:00:00",
+    "tanggal_display": "Sabtu, 25 Desember 2026",
+    "akad": {
+      "waktu": "08:00 - 10:00 WIB",
+      "lokasi": "Masjid Raya Grand City",
+      "alamat": "Jl. Jend. Sudirman No. 1, Surabaya, Jawa Timur"
+    },
+    "resepsi": {
+      "waktu": "11:00 - 14:00 WIB",
+      "lokasi": "Grand Ballroom Hotel Majestic",
+      "alamat": "Lt. 3, Jl. Basuki Rahmat, Surabaya, Jawa Timur"
+    },
+    "maps_url": "https://maps.google.com"
+  },
+  "gift": {
+    "rekening": [
+      {
+        "bank": "BCA",
+        "nomor": "1234567890",
+        "nama": "Rasmi"
+      },
+      {
+        "bank": "MANDIRI",
+        "nomor": "0987654321",
+        "nama": "Hafiz"
+      }
+    ],
+    "alamat_kirim": "Jl. Mawar Indah No. 123, Gayungan, Surabaya, Jawa Timur (60235)"
+  },
+  "galeri_sebelum": [
+    {
+      "image": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=1200",
+      "caption": "The Beginning"
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=1200",
+      "caption": "Shared Dreams"
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&q=80&w=1200",
+      "caption": "Pure Happiness"
+    }
+  ],
+  "galeri_sesudah": [
+    {
+      "image": "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&q=80&w=1200",
+      "caption": "Happily Ever After"
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1510076857177-7470076d4098?auto=format&fit=crop&q=80&w=1200",
+      "caption": "Eternal Love"
+    }
+  ]
+}

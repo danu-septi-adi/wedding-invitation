@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Wedding - Rasmi & Hafiz</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;1,400&family=Sacramento&display=swap" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        * { cursor: none !important; }
+        body { overflow: hidden; -webkit-font-smoothing: antialiased; transition: background-color 0.5s ease; }
+        .font-serif { font-family: "Playfair Display", serif; }
+        .font-signature { font-family: "Sacramento", cursive; }
+        #rose-cursor { position: fixed; width: 35px; height: 35px; pointer-events: none; z-index: 10000; }
+        .parallax-container { position: relative; height: 80vh; width: 100%; overflow: hidden; border-radius: 40px; margin-bottom: 5rem; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
+        .parallax-img { position: absolute; top: -20%; left: 0; width: 100%; height: 140%; object-fit: cover; will-change: transform; transition: filter 0.5s ease; }
+        .glass-card { backdrop-filter: blur(15px) saturate(180%); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .glass-card:hover { transform: translateY(-10px); border: 1px solid rgba(212, 175, 55, 0.4); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+        ::-webkit-scrollbar { display: none; }
+        .petal { position: fixed; top: -10%; pointer-events: none; z-index: 1; opacity: 0.6; }
+        .copy-toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%); background: #d4af37; color: #fff; padding: 12px 24px; border-radius: 30px; font-size: 13px; opacity: 0; transition: 0.4s; z-index: 1000; box-shadow: 0 10px 20px rgba(0,0,0,0.2); pointer-events: none; }
+        
+        @keyframes pulse-gold { 0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); } 70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); } 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); } }
+        .btn-pulse { animation: pulse-gold 2s infinite; }
+    </style>
+</head>
+<body class="font-light">
+    
+    <div id="rose-cursor">
+        <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+            <path id="cursor-path" d="M256 512c141.4 0 256-114.6 256-256S397.4 0 256 0 0 114.6 0 256s114.6 256 256 256z" />
+            <path fill="#fff" opacity="0.3" d="M256 120c-40 0-70 30-70 70s30 70 70 70 70-30 70-70-30-70-70-70z" />
+        </svg>
+    </div>
+
+    <div id="copy-toast" class="copy-toast font-medium">Berhasil disalin!</div>
+
+    <a id="wa-float" href="#" target="_blank" class="fixed bottom-8 right-8 z-[90] opacity-0 transition-all scale-0 glass-card p-5 rounded-full border-acc/30 shadow-2xl flex items-center justify-center btn-pulse">
+        <i data-lucide="message-circle" class="text-acc w-7 h-7"></i>
+    </a>
+
+    <section id="cover" class="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden transition-transform duration-1000">
+        <div id="cover-bg" class="absolute inset-0 opacity-40 bg-cover bg-center scale-110"></div>
+        <div class="relative z-10 text-center px-6 w-full">
+            <h4 class="tracking-[0.5em] uppercase text-[10px] mb-8 font-bold text-acc opacity-0 reveal-up">Official Invitation</h4>
+            <h1 id="couple-name" class="font-signature text-7xl md:text-[10rem] text-acc leading-none mb-12 opacity-0 reveal-up">...</h1>
+            <div class="glass-card p-10 rounded-[2.5rem] mb-12 max-w-sm mx-auto opacity-0 reveal-up">
+                <p class="text-[10px] uppercase tracking-[0.3em] mb-4 opacity-70">Kepada Yth:</p>
+                <h2 id="guest-name" class="font-serif text-3xl italic tracking-wide">Tamu Undangan</h2>
+            </div>
+            <button onclick="bukaUndangan()" class="btn-acc flex items-center gap-3 mx-auto px-12 py-5 border border-acc text-acc font-bold tracking-widest text-xs uppercase rounded-full transition-all duration-500 shadow-xl opacity-0 reveal-up">
+                <i data-lucide="mail-open" class="w-4 h-4"></i> Buka Undangan
+            </button>
+        </div>
+    </section>
+
+    <main id="main-content" class="opacity-0 translate-y-20">
+        <section class="min-h-screen flex flex-col items-center justify-center text-center px-8 py-20 relative">
+            <div class="w-px h-24 bg-acc mb-12 opacity-40"></div>
+            <p id="wedding-quote" class="font-serif text-2xl md:text-4xl italic leading-relaxed max-w-3xl px-4"></p>
+            <p id="quote-source" class="mt-8 text-acc tracking-[0.4em] uppercase text-[10px] font-bold"></p>
+        </section>
+
+        <div id="galeri-sebelum-container" class="px-6 max-w-3xl mx-auto space-y-20"></div>
+
+        <section id="acara" class="py-32 px-6 relative overflow-hidden my-32">
+            <div id="acara-bg" class="absolute inset-0 opacity-10 bg-cover bg-center"></div>
+            <div class="relative z-10 max-w-6xl mx-auto text-center px-4">
+                <div class="flex flex-col items-center gap-4 mb-16">
+                    <i data-lucide="calendar-heart" class="text-acc w-10 h-10 mb-4"></i>
+                    <h2 class="font-signature text-8xl text-acc">Waktu & Tempat</h2>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12 text-left mb-24 max-w-5xl mx-auto">
+                    <div id="akad-box" class="glass-card p-12 rounded-[3.5rem] shadow-2xl"></div>
+                    <div id="resepsi-box" class="glass-card p-12 rounded-[3.5rem] shadow-2xl"></div>
+                </div>
+
+                <div class="mb-24 max-w-xl mx-auto">
+                    <p class="font-serif italic text-2xl mb-12 opacity-70">Menanti Hari Bahagia</p>
+                    <div id="countdown" class="grid grid-cols-4 gap-3 md:gap-8 w-full">
+                        <div class="glass-card py-6 rounded-3xl"><span id="days" class="block text-3xl md:text-5xl font-light text-acc">00</span><span class="text-[9px] uppercase tracking-widest opacity-60">Hari</span></div>
+                        <div class="glass-card py-6 rounded-3xl"><span id="hours" class="block text-3xl md:text-5xl font-light text-acc">00</span><span class="text-[9px] uppercase tracking-widest opacity-60">Jam</span></div>
+                        <div class="glass-card py-6 rounded-3xl"><span id="minutes" class="block text-3xl md:text-5xl font-light text-acc">00</span><span class="text-[9px] uppercase tracking-widest opacity-60">Menit</span></div>
+                        <div class="glass-card py-6 rounded-3xl"><span id="seconds" class="block text-3xl md:text-5xl font-light text-acc">00</span><span class="text-[9px] uppercase tracking-widest opacity-60">Detik</span></div>
+                    </div>
+                </div>
+
+                <a id="maps-btn" href="#" target="_blank" class="inline-flex items-center gap-3 px-12 py-5 bg-acc text-white rounded-full font-bold text-xs uppercase tracking-widest shadow-xl hover:opacity-80 transition-all active:scale-95">
+                    <i data-lucide="map" class="w-4 h-4"></i> Buka Lokasi Maps
+                </a>
+            </div>
+        </section>
+
+        <div id="galeri-sesudah-container" class="px-6 max-w-3xl mx-auto space-y-20"></div>
+
+        <section id="gift-section" class="py-32 px-6 relative hidden">
+            <div class="max-w-4xl mx-auto text-center px-4">
+                <i data-lucide="gift" class="text-acc w-12 h-12 mx-auto mb-8"></i>
+                <h2 class="font-signature text-7xl text-acc mb-12">Wedding Gift</h2>
+                <p class="font-serif italic mb-16 opacity-70">Tanpa mengurangi rasa hormat, jika Anda ingin memberikan tanda kasih:</p>
+                <div id="rekening-container" class="grid md:grid-cols-2 gap-8 mb-16 max-w-4xl mx-auto"></div>
+                <div class="glass-card p-10 rounded-[3rem] max-w-xl mx-auto border-acc/20 shadow-inner">
+                    <div class="flex items-center justify-center gap-3 mb-6 text-acc">
+                        <i data-lucide="home" class="w-5 h-5"></i>
+                        <h4 class="uppercase tracking-[0.2em] text-[11px] font-bold">Alamat Pengiriman</h4>
+                    </div>
+                    <p id="alamat-gift" class="text-sm opacity-80 leading-relaxed mb-8 italic"></p>
+                    <button onclick="copyToClipboard(document.getElementById('alamat-gift').innerText)" class="flex items-center gap-2 mx-auto text-[10px] border border-acc text-acc px-6 py-3 rounded-full hover:bg-acc hover:text-white transition-all uppercase font-bold tracking-widest active:scale-95">
+                        <i data-lucide="copy" class="w-3 h-3"></i> Salin Alamat
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="py-24 text-center border-t border-white/5 bg-black/20">
+            <h1 id="footer-couple" class="font-signature text-6xl text-acc mb-4">...</h1>
+            <p class="text-[10px] tracking-[0.5em] uppercase font-light">See You on Our Big Day</p>
+        </footer>
+    </main>
+
+    <script>
+        if ("scrollRestoration" in history) { history.scrollRestoration = "manual"; }
+        gsap.registerPlugin(ScrollTrigger);
+
+        const audio = new Audio(); audio.loop = true;
+        let musicMainUrl = ""; let isMusicStarted = false; let eventDate = null; let petalColor = "#d4af37";
+
+        async function loadWeddingData() {
+            try {
+                const response = await fetch("./data.json");
+                const data = await response.json();
+                const theme = data.themes[data.active_theme];
+                petalColor = theme.petal_color; applyTheme(theme);
+
+                audio.src = data.music_cover; 
+                audio.load();
+                musicMainUrl = data.music_main;
+                eventDate = new Date(data.acara.tanggal_iso).getTime();
+
+                document.getElementById("cover-bg").style.backgroundImage = `url('${data.image_cover}')`;
+                document.getElementById("acara-bg").style.backgroundImage = `url('${data.image_cover}')`;
+
+                const names = `${data.mempelai.wanita.split(",")[0]} & ${data.mempelai.pria.split(",")[0]}`;
+                document.getElementById("couple-name").innerText = names;
+                document.getElementById("footer-couple").innerText = names;
+                document.getElementById("wedding-quote").innerText = data.quotes.teks;
+                document.getElementById("quote-source").innerText = `— ${data.quotes.sumber}`;
+
+                const renderG = (id, items) => {
+                    const c = document.getElementById(id);
+                    items.forEach(i => { c.innerHTML += `<div class="parallax-container shadow-2xl"><img src="${i.image}" class="parallax-img"><div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent flex items-end p-10"><h3 class="font-signature text-5xl text-white">${i.caption}</h3></div></div>`; });
+                };
+                renderG("galeri-sebelum-container", data.galeri_sebelum);
+                renderG("galeri-sesudah-container", data.galeri_sesudah);
+
+                document.getElementById("akad-box").innerHTML = createEventHTML("Akad Nikah", data.acara.tanggal_display, data.acara.akad, "milestone");
+                document.getElementById("resepsi-box").innerHTML = createEventHTML("Resepsi", data.acara.tanggal_display, data.acara.resepsi, "utensils");
+                document.getElementById("maps-btn").href = data.acara.maps_url;
+
+                if(data.show_gift) {
+                    document.getElementById("gift-section").classList.remove("hidden");
+                    const rekC = document.getElementById("rekening-container");
+                    data.gift.rekening.forEach(r => {
+                        rekC.innerHTML += `<div class="glass-card p-10 rounded-[3rem] text-center"><i data-lucide="credit-card" class="w-10 h-10 mx-auto mb-6 text-acc opacity-80"></i><h5 class="font-bold text-acc uppercase text-xs mb-3 tracking-widest">${r.bank}</h5><p class="text-2xl mb-2 font-light">${r.nomor}</p><p class="text-[11px] opacity-60 mb-6 font-medium">a.n ${r.nama}</p><button onclick="copyToClipboard('${r.nomor}')" class="flex items-center gap-2 mx-auto text-[10px] border border-acc/30 px-6 py-3 rounded-full hover:bg-acc hover:text-white transition-all uppercase font-bold tracking-widest active:scale-95"><i data-lucide="copy" class="w-3 h-3"></i> Salin Rekening</button></div>`;
+                    });
+                    document.getElementById("alamat-gift").innerText = data.gift.alamat_kirim;
+                }
+
+                if(data.show_rsvp) {
+                    const guest = new URLSearchParams(window.location.search).get("to") || "Tamu Undangan";
+                    const text = encodeURIComponent(`Halo, saya ${guest.replace(/\+/g, ' ')}. Saya ingin konfirmasi kehadiran di pernikahan Anda.`);
+                    document.getElementById("wa-float").href = `https://wa.me/${data.mempelai.wa_konfirmasi}?text=${text}`;
+                }
+
+                startCountdown();
+                lucide.createIcons();
+                gsap.to(".reveal-up", { opacity: 1, y: 0, duration: 1, stagger: 0.2, ease: "power2.out", delay: 0.5 });
+            } catch (e) { console.error(e); }
+        }
+
+        function applyTheme(t) {
+            document.body.style.backgroundColor = t.bg_color; document.body.style.color = t.text_color;
+            document.getElementById("cursor-path").setAttribute("fill", t.accent_color);
+            const s = document.createElement("style");
+            s.innerHTML = `.text-acc { color: ${t.accent_color} !important; } .bg-acc { background-color: ${t.accent_color} !important; } .border-acc { border-color: ${t.accent_color} !important; } .glass-card { background: ${t.glass_bg} !important; } .divider-gold { background: linear-gradient(to right, transparent, ${t.accent_color}, transparent) !important; } .btn-acc:hover { background-color: ${t.accent_color} !important; color: ${t.bg_color} !important; } .btn-pulse { box-shadow: 0 0 0 0 ${t.accent_color}66; }`;
+            document.head.appendChild(s);
+        }
+
+        function createEventHTML(title, tgl, detail, icon) {
+            return `<i data-lucide="${icon}" class="w-10 h-10 mb-8 text-acc opacity-80"></i><h3 class="font-serif text-3xl uppercase mb-6 text-creamy">${title}</h3><div class="divider-gold !mx-0"></div><p class="font-serif italic text-xl mb-1 text-acc">${tgl}</p><p class="text-stone-400 mb-8 uppercase text-[10px] tracking-widest">${detail.waktu}</p><p class="font-bold text-lg leading-snug">${detail.lokasi}</p><p class="text-[11px] text-stone-500 mt-2 leading-relaxed max-w-xs font-light">${detail.alamat}</p>`;
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const toast = document.getElementById("copy-toast");
+                toast.style.opacity = "1"; 
+                gsap.fromTo(toast, {y: 20}, {y: 0, duration: 0.4});
+                setTimeout(() => { toast.style.opacity = "0"; }, 2500);
+            });
+        }
+
+        function startCountdown() {
+            setInterval(() => {
+                const diff = eventDate - new Date().getTime(); if (diff < 0) return;
+                document.getElementById("days").innerText = String(Math.floor(diff / 864e5)).padStart(2, "0");
+                document.getElementById("hours").innerText = String(Math.floor((diff % 864e5) / 36e5)).padStart(2, "0");
+                document.getElementById("minutes").innerText = String(Math.floor((diff % 36e5) / 6e4)).padStart(2, "0");
+                document.getElementById("seconds").innerText = String(Math.floor((diff % 6e4) / 1e3)).padStart(2, "0");
+            }, 1000);
+        }
+
+        const cursor = document.getElementById("rose-cursor");
+        document.addEventListener("mousemove", (e) => gsap.to(cursor, { x: e.clientX - 17, y: e.clientY - 17, duration: 0.15 }));
+
+        const initMusic = () => {
+            if (!isMusicStarted && audio.src) {
+                audio.volume = 0.3;
+                audio.play().then(() => {
+                    isMusicStarted = true;
+                    ["click", "touchstart", "scroll", "mousedown"].forEach(e => window.removeEventListener(e, initMusic));
+                }).catch(() => {});
+            }
+        };
+        ["click", "touchstart", "scroll", "mousedown"].forEach(e => window.addEventListener(e, initMusic, { once: true }));
+
+        function createPetal() {
+            const p = document.createElement("div"); p.innerHTML = "🌸"; p.className = "petal"; p.style.color = petalColor; p.style.left = Math.random() * 100 + "vw"; document.body.appendChild(p);
+            gsap.fromTo(p, { y: "-10vh", rotation: 0 }, { y: "110vh", rotation: 360, x: `+=${Math.random() * 100 - 50}`, duration: Math.random() * 7 + 7, ease: "none", onComplete: () => p.remove() });
+        }
+        setInterval(createPetal, 1500);
+
+        function bukaUndangan() {
+            if (!isMusicStarted) { audio.volume = 0.3; audio.play(); isMusicStarted = true; }
+            window.scrollTo(0, 0);
+            gsap.to(audio, { volume: 0, duration: 1, onComplete: () => {
+                audio.pause(); audio.src = musicMainUrl; audio.loop = true; audio.play();
+                gsap.to(audio, { volume: 1, duration: 2 });
+            }});
+            const tl = gsap.timeline({ onComplete: () => { document.getElementById("cover").style.display = "none"; document.body.style.overflow = "auto"; }});
+            tl.to("#cover .relative.z-10", { opacity: 0, scale: 0.9, duration: 0.8, ease: "power2.in" });
+            tl.to("#cover", { y: "-100%", duration: 1.2, ease: "expo.inOut" }, 0.2);
+            tl.to("#main-content", { opacity: 1, y: 0, duration: 1.2, ease: "power3.out" }, "-=0.8");
+            gsap.to("#wa-float", { opacity: 1, scale: 1, duration: 0.6, delay: 1.5, ease: "back.out(1.7)" });
+            setTimeout(() => { gsap.utils.toArray(".parallax-img").forEach(img => { gsap.to(img, { yPercent: 30, ease: "none", scrollTrigger: { trigger: img.parentElement, scrub: true }}); }); }, 1200);
+        }
+        window.onload = loadWeddingData;
+    </script>
+</body>
+</html>
