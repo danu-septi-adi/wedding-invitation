@@ -125,6 +125,25 @@
     </main>
 
     <script>
+    // === GET NAMA TAMU DARI PARAMETER URL ===
+const urlParams = new URLSearchParams(window.location.search);
+let guestName = urlParams.get("to");
+
+// fallback jika kosong
+if (!guestName) {
+    guestName = "Tamu Undangan";
+} else {
+    // decode + replace + jadi lebih rapi
+    guestName = decodeURIComponent(guestName)
+        .replace(/\+/g, " ")
+        .replace(/[<>]/g, "") // basic anti injection
+        .trim();
+}
+
+// set ke tampilan
+document.getElementById("guest-name").innerText = guestName;
+
+    
         if ("scrollRestoration" in history) { history.scrollRestoration = "manual"; }
         gsap.registerPlugin(ScrollTrigger);
 
